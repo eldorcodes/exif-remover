@@ -1,29 +1,80 @@
 {
   "expo": {
-    "name": "exif-remover",
+    "name": "EXIF Remover & Photo Cleaner",
     "slug": "exif-remover",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0277BD"
     },
+
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+
+    "assetBundlePatterns": ["**/*"],
+
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.studybridgeapps.exifremover",
+      "buildNumber": "1.0.2",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Allow EXIF Remover to access your photos for cleaning metadata.",
+        "NSPhotoLibraryAddUsageDescription": "Allow EXIF Remover to save cleaned photos back to your library.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
+
     "android": {
+      "package": "com.studybridgeapps.exifremover",
+      "versionCode": 3,
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES"
+      ],
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0277BD"
       },
-      "edgeToEdgeEnabled": true
+      "intentFilters": [
+        {
+          "action": "android.intent.action.MAIN",
+          "category": ["android.intent.category.LAUNCHER"]
+        }
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow EXIF Remover to access your photos to remove EXIF data and save cleaned images."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
+    ],
+
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+
+    "extra": {
+      "eas": {
+        "projectId": "e100da72-a4b3-4c9d-b5f9-d1d42994df19"
+      }
     }
   }
 }
